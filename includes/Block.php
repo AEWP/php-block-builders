@@ -7,13 +7,14 @@
 
 namespace PhpBlockBuilders;
 
+use function Symfony\Component\String\u;
+
 /**
  * Class Block
  *
  * @package PhpBlockBuilders
  */
 class Block {
-
 
 	/**
 	 * Create a block object.
@@ -28,5 +29,19 @@ class Block {
 		public array $attrs,
 		public string $inner_html,
 		public array $inner_content
-	) {}
+	) {
+	}
+
+	/**
+	 * Return this object as a camelCase keyed array render for passing onto output
+	 *
+	 * @return array
+	 */
+	public function get_array(): array {
+		$rtn = [];
+		foreach ( (array) $this as $key => $val ) {
+			$rtn[ (string) u( $key )->camel() ] = $val;
+		}
+		return $rtn;
+	}
 }

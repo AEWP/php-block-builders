@@ -72,10 +72,7 @@ class Create {
 		}
 
 
-
-
-
-
+		$this->get_output($output);
 
 	}
 }

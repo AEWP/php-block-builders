@@ -17,8 +17,8 @@ use PhpBlockBuilders\Enum\OutputEnum;
 trait OutputTrait {
 
 
-	public function get_output(OutputEnum $output): array|string {
-		return call_user_func([$this, $output->value], []);
+	public function get_output( OutputEnum $output ): array|string {
+		return $this->{strtolower( $output->name )}( $this->block );
 	}
 
 
@@ -28,34 +28,29 @@ trait OutputTrait {
 	/**
 	 * Render a block for front end.
 	 *
-	 *
 	 * @return string
 	 */
-	private function render(array $data): string {
-		return \render_block( $data );
+	private function render(): string {
+		return \render_block( $this->block->get_array() ?? [] ) ?? '';
 	}
 
 
 	/**
 	 * Return block HTML with attributes as comments for use in editor.
 	 *
-	 * @param array $data Block data.
-	 *
 	 * @return string
 	 */
-	private function serialize( array $data ): string {
-		return serialize_block( $data );
+	private function serialize(): string {
+		return serialize_block( $this->block->get_array() ?? [] ) ?? '';
 	}
 
 	/**
 	 * Return the block data as an array ready to use in register_post_type templates.
 	 *
-	 * @param array $data Block data.
-	 *
 	 * @return array
 	 */
-	private function template( array $data ): array {
+	private function template( ): array {
 
-		return $data;
+		return [];
 	}
 }
